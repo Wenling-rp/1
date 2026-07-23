@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Trip Plan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <div class="container mt-5 mb-5">
+        <div class="card shadow col-md-8 mx-auto">
+            
+            <div class="card-header bg-secondary text-white">
+                <h3 class="mb-0">Add New Trip Plan</h3>
+                <small class="text-light">Fill in what you know now, and add the rest later!</small>
+            </div>
+
+            <div class="card-body">
+                <form action="/addTrip" method="POST" enctype="multipart/form-data">
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Country <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="country" required placeholder="e.g. Japan">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">City <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="city" required placeholder="e.g. Tokyo">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Upload Country Flag (Optional)</label>
+                        <input type="file" class="form-control" name="flag" accept="image/*">
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Departure Date (Optional)</label>
+                            <input type="date" class="form-control" name="flight_date">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Return Date (Optional)</label>
+                            <input type="date" class="form-control" name="return_date">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Flight Number (Optional)</label>
+                            <input type="text" class="form-control" name="flight_number" placeholder="e.g. SQ618">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Hotel Accommodation (Optional)</label>
+                        <input type="text" class="form-control" name="hotel" placeholder="e.g. Shibuya Hotel">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Planned Itinerary (Optional)</label>
+                        <textarea name="itinerary" class="form-control" rows="3" placeholder="Day 1: Shibuya Crossing..."></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Estimated Cost $ (Optional)</label>
+                            <input type="number" step="0.01" min="0" class="form-control" name="estimated_cost" placeholder="e.g. 1500.00">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Packing Checklist (Optional)</label>
+                        <textarea name="packing_list" class="form-control" rows="2" placeholder="Passport, Charger, Umbrella..."></textarea>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Trip Status</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="visited" name="visited" onchange="togglePastTripFields()">
+                            <label class="form-check-label" for="visited">
+                                I have completed this trip
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="pastTripFields" style="display: none;" class="p-3 bg-white border rounded mb-3">
+                        <div class="mb-3">
+                            <label class="form-label">Rating</label>
+                            <select class="form-select" name="rating">
+                                <option value="">Select a rating</option>
+                                <option value="1">1 Star</option>
+                                <option value="2">2 Stars</option>
+                                <option value="3">3 Stars</option>
+                                <option value="4">4 Stars</option>
+                                <option value="5">5 Stars</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Travel Experience</label>
+                            <textarea class="form-control" name="experience" rows="4" placeholder="Share what you enjoyed, what happened, and how the trip went..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">Save Trip</button>
+                        <a href="/dashboard" class="btn btn-secondary">Cancel</a>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function togglePastTripFields() {
+            const visitedCheckbox = document.getElementById('visited');
+            const pastTripFields = document.getElementById('pastTripFields');
+            
+            if (visitedCheckbox.checked) {
+                pastTripFields.style.display = 'block';
+            } else {
+                pastTripFields.style.display = 'none';
+            }
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
